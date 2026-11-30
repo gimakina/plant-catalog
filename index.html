@@ -1,1 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог домашних растений</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <h1 class="app-title">Каталог домашних растений</h1>
+      <button type="button" id="addPlantBtn" class="btn btn-primary">Добавить растение</button>
+    </div>
+  </header>
 
+  <main class="container">
+    <section class="summary" aria-label="Сводка">
+      <div class="summary-card">
+        <span class="summary-value" id="summaryTotal">0</span>
+        <span class="summary-label">Всего растений</span>
+      </div>
+      <div class="summary-card summary-card--attention">
+        <span class="summary-value" id="summaryNeedWater">0</span>
+        <span class="summary-label">Требуют полива<br>(сегодня или просрочено)</span>
+      </div>
+      <div class="summary-card summary-card--ok">
+        <span class="summary-value" id="summaryNoCare">0</span>
+        <span class="summary-label">Не требуют ухода</span>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Фильтры и поиск">
+      <div class="field">
+        <label for="searchInput">Поиск по названию</label>
+        <input type="search" id="searchInput" placeholder="Название">
+      </div>
+      <div class="field">
+        <label for="roomFilter">Комната</label>
+        <select id="roomFilter">
+          <option value="all">Все комнаты</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="statusFilter">Статус полива</label>
+        <select id="statusFilter">
+          <option value="all">Все статусы</option>
+          <option value="overdue">Полив просрочен</option>
+          <option value="today">Пора поливать сегодня</option>
+          <option value="later">Полив позже</option>
+        </select>
+      </div>
+      <button type="button" id="resetFiltersBtn" class="btn btn-ghost">Сбросить</button>
+    </section>
+
+    <section id="plantsGrid" class="plants-grid" aria-live="polite"></section>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <p id="emptyStateText">Пока нет ни одного растения</p>
+    </div>
+  </main>
+
+  <div id="modalOverlay" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Добавить растение</h2>
+        <button type="button" id="closeModalBtn" class="btn-close" aria-label="Закрыть">×</button>
+      </div>
+
+      <form id="plantForm" novalidate>
+        <input type="hidden" id="plantId" value="">
+
+        <div class="field">
+          <label for="plantName">Название</label>
+          <input type="text" id="plantName" maxlength="60" placeholder="Название">
+          <span class="error-text" id="errorName"></span>
+        </div>
+
+        <div class="field">
+          <label for="plantSpecies">Вид</label>
+          <input type="text" id="plantSpecies" maxlength="60" placeholder="Вид">
+          <span class="error-text" id="errorSpecies"></span>
+        </div>
+
+        <div class="field">
+          <label for="plantRoom">Место размещения (комната)</label>
+          <input type="text" id="plantRoom" maxlength="40" placeholder="Комната" list="roomsDatalist">
+          <datalist id="roomsDatalist"></datalist>
+          <span class="error-text" id="errorRoom"></span>
+        </div>
+
+        <div class="field">
+          <label for="plantLastWatered">Дата последнего полива</label>
+          <input type="date" id="plantLastWatered">
+          <span class="error-text" id="errorLastWatered"></span>
+        </div>
+
+        <div class="field">
+          <label for="plantInterval">Периодичность полива, дней</label>
+          <input type="number" id="plantInterval" min="1" step="1" placeholder="Например, 3">
+          <span class="error-text" id="errorInterval"></span>
+        </div>
+
+        <div class="field">
+          <label for="plantColor">Цветовая метка</label>
+          <div class="color-row">
+            <input type="color" id="plantColor" value="#4caf50">
+            <div class="color-presets" id="colorPresets"></div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelBtn" class="btn btn-ghost">Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
